@@ -1,0 +1,75 @@
+import { ExternalLink } from 'lucide-react';
+
+interface Project {
+  name: string;
+  description: string;
+  tech: string[];
+  link?: string;
+  status?: string;
+}
+
+const projects: Project[] = [
+  {
+    name: 'portfolio',
+    description: 'Personal portfolio website with modern design',
+    tech: ['Next.js', 'React'],
+    link: 'https://urb4nayl.vercel.app/',
+  },
+  {
+    name: 'more projects',
+    description: 'working on something exciting',
+    tech: [],
+    status: 'coming soon...',
+  }
+];
+
+const ProjectsTab = () => {
+  return (
+    <div className="space-y-3">
+      <p className="text-xs text-muted-foreground mb-3">
+        a collection of things i've worked on
+      </p>
+      {projects.map((project, index) => (
+        <div key={index} className="content-section">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex-1">
+              <div className="flex items-center gap-2">
+                <h3 className="text-xs font-medium text-foreground/90">{project.name}</h3>
+                {project.status && (
+                  <span className="text-[10px] text-primary italic">{project.status}</span>
+                )}
+              </div>
+              <p className="text-xs text-muted-foreground mt-0.5">{project.description}</p>
+              {project.tech.length > 0 && (
+                <div className="flex gap-1.5 mt-2">
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-[10px] px-1.5 py-0.5 rounded bg-secondary text-muted-foreground"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="flex gap-1">
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <ExternalLink size={12} />
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default ProjectsTab;
